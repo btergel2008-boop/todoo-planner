@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тодоо — Ухаалаг Оюутны Туслах</title>
+  <style>
+    :root {
+      --bg-cream: #FDFBF7;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F6F2EA;
+      --text-main: #2B2623;
+      --text-muted: #6E655F;
+      --border-soft: #EAE3D7;
+      --accent-sage: #7AA88B;
+      --accent-sage-bg: #EBF5EE;
+      --accent-coral: #E07A67;
+      --accent-coral-bg: #FDECE8;
+      --accent-honey: #D99B38;
+      --accent-honey-bg: #FEF6E4;
+      --accent-lav: #877CC4;
+      --accent-lav-bg: #F0EEFA;
+      --accent-mint: #5B9BD5;
+      --accent-mint-bg: #EBF4FC;
+      --shadow-sm: 0 4px 14px rgba(43, 38, 35, 0.05);
+      --shadow-md: 0 10px 28px rgba(43, 38, 35, 0.08);
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 56px;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 22px;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 14px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-sage);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(122, 168, 139, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-secondary.active {
+      background: #2B2623;
+      color: #FDFBF7;
+      border-color: #2B2623;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-soft);
+    }
+
+    /* Mascot Box */
+    .mascot-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, #FFFDF9 0%, #F7F2E8 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      flex: 1;
+      box-shadow: 0 2px 8px rgba(43, 38, 35, 0.03);
+    }
+
+    .speech-name {
+      font-weight: 700;
+      color: var(--accent-sage);
+      font-size: 0.84rem;
+      margin-bottom: 3px;
+    }
+
+    /* Intake Screen (Screen 1) */
+    .intake-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .intake-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 620px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: #FCFBF8;
+      color: var(--text-main);
+      font-size: 0.93rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-sage);
+      box-shadow: 0 0 0 3px rgba(122, 168, 139, 0.18);
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .pill {
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      background: var(--accent-sage-bg);
+      color: var(--text-main);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      background: var(--bg-soft);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-sage);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* Queue Preview Card on Intake */
+    .queued-item {
+      border: 1px solid var(--border-soft);
+      background: #FCFBF8;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .del-btn:hover {
+      background: var(--accent-coral-bg);
+      color: var(--accent-coral);
+    }
+
+    /* Matrix Board (Screen 2) */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 860px) {
+      .matrix-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quadrant {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      border: 1.5px solid transparent;
+      min-height: 250px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .quadrant.drag-over {
+      transform: scale(1.01);
+      box-shadow: var(--shadow-md);
+      border-style: dashed;
+    }
+
+    .q1 { background: var(--accent-coral-bg); border-color: #F4C7BE; }
+    .q2 { background: var(--accent-sage-bg); border-color: #C3DFCC; }
+    .q3 { background: var(--accent-honey-bg); border-color: #F2D8A2; }
+    .q4 { background: var(--accent-lav-bg); border-color: #CFC9EE; }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .q-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .q-count {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .q-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .task-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(43, 38, 35, 0.08);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(43, 38, 35, 0.04);
+      cursor: grab;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+      position: relative;
+    }
+
+    .task-card:active {
+      cursor: grabbing;
+    }
+
+    .task-card.done {
+      opacity: 0.65;
+      background: #FAF8F5;
+    }
+
+    .task-card.done .task-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .task-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .task-check {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-sage);
+      cursor: pointer;
+    }
+
+    .task-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .sparkle {
+      position: absolute;
+      right: 12px;
+      top: 10px;
+      font-size: 1.1rem;
+      animation: popSparkle 0.7s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes popSparkle {
+      0% { transform: scale(0.4) translateY(6px); opacity: 1; }
+      60% { transform: scale(1.25) translateY(-8px); opacity: 1; }
+      100% { transform: scale(1) translateY(-16px); opacity: 0; }
+    }
+
+    /* Daily Schedule Section */
+    .schedule-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slot {
+      display: grid;
+      grid-template-columns: 125px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: #FCFBF8;
+      border: 1px solid var(--border-soft);
+    }
+
+    .slot.break-slot {
+      background: var(--accent-mint-bg);
+      border-color: #C7DFF5;
+    }
+
+    @media (max-width: 640px) {
+      .slot {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    .slot-time {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .slot-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .slot-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 38, 35, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      max-width: 540px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-soft);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: var(--bg-soft);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(43, 38, 35, 0.14);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div>
+          <div class="brand-title">Тодоо • Оюутны Төлөвлөгч</div>
+          <div class="brand-sub">Eisenhower Matrix &amp; Автомат Өдрийн Хуваарь</div>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <button class="btn btn-secondary active" id="navIntake" onclick="switchView('intake')">
+          1. Даалгавар Бүртгэх
+        </button>
+        <button class="btn btn-secondary" id="navBoard" onclick="switchView('board')">
+          2. Самбар &amp; Хуваарь
+        </button>
+        <button class="btn btn-ghost" onclick="openGuideModal()">
+          Хэрхэн ажилладаг вэ?
+        </button>
+      </div>
+    </header>
+
+    <!-- Mascot Banner -->
+    <section class="mascot-banner">
+      <svg width="68" height="68" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Тодоо шар шувуу">
+        <!-- Graduation cap -->
+        <polygon points="40,8 12,21 40,34 68,21" fill="#4A5568"/>
+        <rect x="25" y="24" width="30" height="7" rx="3" fill="#2D3748"/>
+        <line x1="62" y1="23" x2="62" y2="37" stroke="#D99B38" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="62" cy="39" r="3" fill="#D99B38"/>
+        <!-- Body -->
+        <ellipse cx="40" cy="52" rx="22" ry="21" fill="#F6C86B"/>
+        <ellipse cx="40" cy="57" rx="14" ry="13" fill="#FFF8E7"/>
+        <!-- Eyes + Glasses -->
+        <circle cx="32" cy="46" r="7.5" fill="#FFFFFF" stroke="#2B2623" stroke-width="2.2"/>
+        <circle cx="48" cy="46" r="7.5" fill="#FFFFFF" stroke="#2B2623" stroke-width="2.2"/>
+        <line x1="39.5" y1="46" x2="40.5" y2="46" stroke="#2B2623" stroke-width="2.2"/>
+        <circle cx="33" cy="46.5" r="3.2" fill="#2B2623"/>
+        <circle cx="47" cy="46.5" r="3.2" fill="#2B2623"/>
+        <circle cx="34.2" cy="45.3" r="1.1" fill="#FFFFFF"/>
+        <circle cx="48.2" cy="45.3" r="1.1" fill="#FFFFFF"/>
+        <!-- Beak -->
+        <polygon points="40,50 35.5,56 44.5,56" fill="#E07A67"/>
+        <!-- Cheeks -->
+        <circle cx="24" cy="53" r="3.5" fill="#F4A89A" opacity="0.65"/>
+        <circle cx="56" cy="53" r="3.5" fill="#F4A89A" opacity="0.65"/>
+      </svg>
+      <div class="speech-bubble">
+        <div class="speech-name">Тодоо туслах</div>
+        <div id="mascotText">
+          Сайн уу оюутан найз минь! Эхлээд даалгавар, эцсийн хугацаа, агуулгаа оруулбал би чамд 4 түвшинд эрэмбэлж, өдрийн цагийн хуваарь гаргаж өгье.
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 1: STUDENT INTAKE -->
+    <main id="viewIntake">
+      <div class="intake-grid">
+        <div class="card">
+          <h1 class="section-title">Оюутны даалгавар бүртгэх хэсэг</h1>
+          <p class="section-desc">
+            Даалгаврын нэр, хичээл, эцсийн хугацаа болон агуулгыг тодорхой бичээд самбар руу илгээгээрэй.
+          </p>
+
+          <form id="taskForm" onsubmit="handleAddTask(event)">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="taskTitle">Даалгаврын нэр *</label>
+                <input id="taskTitle" type="text" placeholder="Жишээ нь: Эдийн засгийн бие даалтын илтгэл" required />
+                <div class="pills-row">
+                  <span class="pill" onclick="applyQuickTemplate('Бие даалтын тайлан', 'Мэргэжлийн хичээл', 90, true, 'Үндсэн дүгнэлт, хүснэгт, эх сурвалжийн жагсаалтыг шалгаж бэлэн болгох.')">+ Бие даалт</span>
+                  <span class="pill" onclick="applyQuickTemplate('Семинарын уншлага & тэмдэглэл', 'Онолын хичээл', 45, false, 'Заасан бүлгийг уншиж, гол 3 санааг товч тэмдэглэл болгон хөтлөх.')">+ Уншлага</span>
+                  <span class="pill" onclick="applyQuickTemplate('Лабораторийн тайлан илгээх', 'Лаборатори', 60, true, 'Туршилтын үр дүн, графикийг нэгтгэж хугацаанд нь илгээх.')">+ Лаборатори</span>
+                  <span class="pill" onclick="applyQuickTemplate('Англи үгсийн сан давтах', 'Гадаад хэл', 30, false, '20 шинэ үг, жишээ өгүүлбэрийг давтаж цээжлэх.')">+ Англи хэл</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="taskSubject">Хичээл / Ангилал</label>
+                <input id="taskSubject" type="text" placeholder="Жишээ нь: Програмчлал, Түүх" value="Хичээл" />
+              </div>
+
+              <div class="form-group">
+                <label for="taskDeadline">Эцсийн хугацаа (Deadline) *</label>
+                <input id="taskDeadline" type="datetime-local" required />
+              </div>
+
+              <div class="form-group">
+                <label for="taskDuration">Зарцуулах хугацаа (минут)</label>
+                <input id="taskDuration" type="number" min="10" max="480" step="5" value="60" required />
+              </div>
+
+              <div class="form-group">
+                <label>&nbsp;</label>
+                <div class="check-row">
+                  <input id="taskImportant" type="checkbox" checked />
+                  <label for="taskImportant" style="margin:0; cursor:pointer;">Миний зорилго, сурлагад чухал даалгавар</label>
+                </div>
+              </div>
+
+              <div class="form-group full">
+                <label for="taskContent">Даалгаврын агуулга, шаардлага &amp; тэмдэглэл</label>
+                <textarea id="taskContent" placeholder="Ямар сэдэв хамарсан, ямар шаардлага тавигдсан, юунд анхаарах талаар тодорхой бичээрэй..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">+ Жагсаалтад нэмэх</button>
+              <button type="button" class="btn btn-secondary" onclick="loadSampleTasks()">Жишээ даалгавар оруулах</button>
+              <button type="button" class="btn btn-primary" onclick="goToBoard()">Самбар руу харах →</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">Бүртгэгдсэн даалгаврууд (<span id="intakeCount">0</span>)</h2>
+          <p class="section-desc">
+            Эдгээр даалгавар эцсийн хугацаа болон чухлын түвшингээр автоматаар 4 түвшинд хуваагдана.
+          </p>
+          <div id="intakeList"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- SCREEN 2: MATRIX & DAILY SCHEDULE -->
+    <section id="viewBoard" class="hidden">
+      <div class="matrix-grid">
+        <!-- Q1 -->
+        <div class="quadrant q1" data-quadrant="q1" ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropTask(event, 'q1')">
+          <div class="q-header">
+            <div class="q-title">1. Чухал ба Яаралтай</div>
+            <span class="q-count" id="count-q1">0</span>
+          </div>
+          <div class="q-sub">Нэн түрүүнд хийх — хугацаа 48 цагийн дотор &amp; чухал</div>
+          <div id="list-q1"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="quadrant q2" data-quadrant="q2" ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropTask(event, 'q2')">
+          <div class="q-header">
+            <div class="q-title">2. Чухал ба Яаралтай биш</div>
+            <span class="q-count" id="count-q2">0</span>
+          </div>
+          <div class="q-sub">Төлөвлөж хийх — сурлагын чанарт чухал, хугацаа бий</div>
+          <div id="list-q2"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="quadrant q3" data-quadrant="q3" ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropTask(event, 'q3')">
+          <div class="q-header">
+            <div class="q-title">3. Чухал биш ба Яаралтай</div>
+            <span class="q-count" id="count-q3">0</span>
+          </div>
+          <div class="q-sub">Хурдан зохицуулах — хугацаа ойр ч ач холбогдол бага</div>
+          <div id="list-q3"></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="quadrant q4" data-quadrant="q4" ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropTask(event, 'q4')">
+          <div class="q-header">
+            <div class="q-title">4. Чухал биш ба Яаралтай биш</div>
+            <span class="q-count" id="count-q4">0</span>
+          </div>
+          <div class="q-sub">Хойшлуулах / хязгаарлах — чөлөөт цагт эсвэл дараа</div>
+          <div id="list-q4"></div>
+        </div>
+      </div>
+
+      <!-- Automatic Daily Planner -->
+      <div class="card">
+        <div class="schedule-top">
+          <div>
+            <h2 class="section-title">Автомат Өдрийн Төлөвлөгөө</h2>
+            <p class="section-desc" style="margin-bottom:0;">
+              Эрэмбийн дарааллаар цаг хуваарилж, 60 минутаас дээш ачааллын ард 15 минутын завсарлага оруулна.
+            </p>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <label for="startTimeInput" style="margin:0;">Эхлэх цаг:</label>
+            <input id="startTimeInput" type="time" value="09:00" style="width:auto;" onchange="renderSchedule()" />
+            <button class="btn btn-secondary" onclick="switchView('intake')">+ Даалгавар нэмэх</button>
+          </div>
+        </div>
+        <div class="timeline" id="dailyTimeline"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="closeModalOnBackdrop(event, 'detailModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTaskTitle" style="font-size:1.15rem; font-weight:800;"></h3>
+        <button class="close-btn" onclick="closeModal('detailModal')">✕</button>
+      </div>
+      <div id="modalTaskBody" style="display:flex; flex-direction:column; gap:10px; font-size:0.93rem;"></div>
+    </div>
+  </div>
+
+  <!-- Guide Modal -->
+  <div class="modal-backdrop" id="guideModal" onclick="closeModalOnBackdrop(event, 'guideModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 style="font-size:1.15rem; font-weight:800;">«Тодоо» хэрхэн ажилладаг вэ?</h3>
+        <button class="close-btn" onclick="closeModal('guideModal')">✕</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px; font-size:0.92rem; color:var(--text-main);">
+        <p><strong>1. Оюутны бүртгэл:</strong> Даалгаврын нэр, хичээл, эцсийн хугацаа, зарцуулах минут ба агуулгыг бүртгэнэ.</p>
+        <p><strong>2. 4 түвшний эрэмбэлэлт:</strong> Эцсийн хугацаа 48 цагийн дотор байвал <em>Яаралтай</em>, чухал эсэхээс хамаарч <em>Чухал/Чухал биш</em> гэж 4 хэсэгт хуваана. Картуудыг хулганаар чирж хүссэн хэсэгтээ шилжүүлж болно.</p>
+        <p><strong>3. Өдрийн хуваарь:</strong> Сонгосон эхлэх цагаас эхлэн 1 → 2 → 3 → 4-р эрэмбээр цаг хуваарилж, амрах завсарлагыг автоматаар тооцно.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'todoo_eisenhower_tasks_v1';
+    let tasks = [];
+    let draggedTaskId = null;
+
+    function init() {
+      setDefaultDeadline();
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          tasks = JSON.parse(saved);
+        } catch (e) {
+          tasks = [];
+        }
+      }
+      if (!tasks.length) {
+        tasks = getSampleData();
+        saveTasks();
+      }
+      renderAll();
+    }
+
+    function setDefaultDeadline() {
+      const dt = new Date(Date.now() + 24 * 60 * 60 * 1000);
+      const pad = n => String(n).padStart(2, '0');
+      const val = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}T${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+      const el = document.getElementById('taskDeadline');
+      if (el && !el.value) el.value = val;
+    }
+
+    function getSampleData() {
+      const now = Date.now();
+      const hoursFromNow = h => new Date(now + h * 3600 * 1000).toISOString().slice(0, 16);
+      return [
+        {
+          id: 't-' + (now + 1),
+          title: 'Мэдээллийн систем бие даалтын танилцуулга',
+          subject: 'Мэдээллийн систем',
+          deadline: hoursFromNow(18),
+          duration: 75,
+          important: true,
+          content: 'Системийн бүдүүвч, гол зорилго, 3 жишээ кейсийг слайдад цэгцтэй оруулж маргаашийн хичээлд бэлтгэх.',
+          done: false,
+          quadrant: null
+        },
+        {
+          id: 't-' + (now + 2),
+          title: 'Улирлын шалгалтын тэмдэглэл цэгцлэх',
+          subject: 'Эдийн засаг',
+          deadline: hoursFromNow(120),
+          duration: 90,
+          important: true,
+          content: 'Эхний 6 сэдвийн гол томьёо, тодорхойлолтыг нэг хуудас хураангуй болгон бичих.',
+          done: false,
+          quadrant: null
+        },
+        {
+          id: 't-' + (now + 3),
+          title: 'Клубт гишүүний анкет бөглөж илгээх',
+          subject: 'Оюутны зөвлөл',
+          deadline: hoursFromNow(14),
+          duration: 20,
+          important: false,
+          content: 'Өнөөдөр оройн 18:00 цагаас өмнө богино анкет илгээх.',
+          done: false,
+          quadrant: null
+        },
+        {
+          id: 't-' + (now + 4),
+          title: 'Шинэ киноны жагсаалт гаргах',
+          subject: 'Чөлөөт цаг',
+          deadline: hoursFromNow(200),
+          duration: 30,
+          important: false,
+          content: 'Амралтын өдрөөр үзэх кинонуудын нэрсийг тэмдэглэх.',
+          done: false,
+          quadrant: null
+        }
+      ];
+    }
+
+    function loadSampleTasks() {
+      tasks = getSampleData();
+      saveTasks();
+      renderAll();
+      setMascot('Жишээ даалгавруудыг орууллаа! Одоо «2. Самбар & Хуваарь» товч дээр дарж 4 түвшин болон өдрийн хуваарийг хараарай.');
+    }
+
+    function applyQuickTemplate(title, subject, duration, important, content) {
+      document.getElementById('taskTitle').value = title;
+      document.getElementById('taskSubject').value = subject;
+      document.getElementById('taskDuration').value = duration;
+      document.getElementById('taskImportant').checked = important;
+      document.getElementById('taskContent').value = content;
+      setDefaultDeadline();
+    }
+
+    function computeAutoQuadrant(task) {
+      if (task.quadrant) return task.quadrant;
+      const deadlineMs = new Date(task.deadline).getTime();
+      const hoursLeft = (deadlineMs - Date.now()) / (1000 * 60 * 60);
+      const isUrgent = !Number.isNaN(hoursLeft) && hoursLeft <= 48;
+      if (task.important && isUrgent) return 'q1';
+      if (task.important && !isUrgent) return 'q2';
+      if (!task.important && isUrgent) return 'q3';
+      return 'q4';
+    }
+
+    function handleAddTask(e) {
+      e.preventDefault();
+      const title = document.getElementById('taskTitle').value.trim();
+      const subject = document.getElementById('taskSubject').value.trim() || 'Хичээл';
+      const deadline = document.getElementById('taskDeadline').value;
+      const duration = parseInt(document.getElementById('taskDuration').value, 10) || 45;
+      const important = document.getElementById('taskImportant').checked;
+      const content = document.getElementById('taskContent').value.trim();
+
+      if (!title || !deadline) return;
+
+      tasks.unshift({
+        id: 't-' + Date.now(),
+        title,
+        subject,
+        deadline,
+        duration,
+        important,
+        content,
+        done: false,
+        quadrant: null
+      });
+
+      saveTasks();
+      renderAll();
+      document.getElementById('taskForm').reset();
+      document.getElementById('taskSubject').value = 'Хичээл';
+      document.getElementById('taskDuration').value = '60';
+      document.getElementById('taskImportant').checked = true;
+      setDefaultDeadline();
+      setMascot(`«${title}» даалгаврыг бүртгэлээ! Өөр даалгавар нэмэх эсвэл шууд самбар руу орж болно.`);
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter(t => t.id !== id);
+      saveTasks();
+      renderAll();
+    }
+
+    function toggleDone(id, event) {
+      const task = tasks.find(t => t.id === id);
+      if (!task) return;
+      task.done = !task.done;
+      saveTasks();
+      renderAll();
+
+      if (task.done) {
+        setMascot(`Маш сайн байна! «${task.title}» даалгаврыг амжилттай дуусгалаа!`);
+        const card = document.querySelector(`[data-task-id="${id}"]`);
+        if (card) {
+          const sp = document.createElement('span');
+          sp.className = 'sparkle';
+          sp.textContent = '✨';
+          card.appendChild(sp);
+          setTimeout(() => sp.remove(), 750);
+        }
+      }
+    }
+
+    function allowDrop(e) {
+      e.preventDefault();
+      const q = e.currentTarget;
+      q.classList.add('drag-over');
+    }
+
+    function leaveDrop(e) {
+      e.currentTarget.classList.remove('drag-over');
+    }
+
+    function dropTask(e, targetQuadrant) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      if (!draggedTaskId) return;
+      const task = tasks.find(t => t.id === draggedTaskId);
+      if (task) {
+        task.quadrant = targetQuadrant;
+        saveTasks();
+        renderAll();
+        setMascot(`«${task.title}» даалгаврыг шинэ түвшинд шилжүүлж, өдрийн хуваарийг шинэчиллээ.`);
+      }
+      draggedTaskId = null;
+    }
+
+    function switchView(view) {
+      const isIntake = view === 'intake';
+      document.getElementById('viewIntake').classList.toggle('hidden', !isIntake);
+      document.getElementById('viewBoard').classList.toggle('hidden', isIntake);
+      document.getElementById('navIntake').classList.toggle('active', isIntake);
+      document.getElementById('navBoard').classList.toggle('active', !isIntake);
+      if (!isIntake) {
+        renderSchedule();
+      }
+    }
+
+    function goToBoard() {
+      switchView('board');
+      setMascot('Даалгавруудыг 4 түвшинд эрэмбэлж, өдрийн цагийн хуваарийг бэлтгэлээ!');
+    }
+
+    function setMascot(text) {
+      document.getElementById('mascotText').textContent = text;
+    }
+
+    function saveTasks() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    }
+
+    function formatDeadline(iso) {
+      if (!iso) return 'Хугацаагүй';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      return d.toLocaleString('mn-MN', {
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function quadrantLabel(q) {
+      const map = {
+        q1: '1. Чухал ба Яаралтай',
+        q2: '2. Чухал ба Яаралтай биш',
+        q3: '3. Чухал биш ба Яаралтай',
+        q4: '4. Чухал биш ба Яаралтай биш'
+      };
+      return map[q] || '1. Чухал ба Яаралтай';
+    }
+
+    function renderAll() {
+      renderIntakeList();
+      renderMatrix();
+      renderSchedule();
+    }
+
+    function renderIntakeList() {
+      const listEl = document.getElementById('intakeList');
+      document.getElementById('intakeCount').textContent = tasks.length;
+
+      if (!tasks.length) {
+        listEl.innerHTML = `<div class="empty-state">Одоогоор бүртгэсэн даалгавар алга байна. Зүүн талын маягтаар эсвэл жишээ товчоор нэмээрэй.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = tasks.map(t => {
+        const q = computeAutoQuadrant(t);
+        return `
+          <div class="queued-item">
+            <div>
+              <div style="font-weight:700; font-size:0.95rem;">${escapeHtml(t.title)}</div>
+              <div style="font-size:0.8rem; color:var(--text-muted); margin-top:3px;">
+                ${escapeHtml(t.subject)} • ${t.duration} мин • Хугацаа: ${formatDeadline(t.deadline)}
+              </div>
+              <div style="margin-top:6px;">
+                <span class="badge" style="background:var(--bg-soft);">${quadrantLabel(q)}</span>
+              </div>
+            </div>
+            <button class="del-btn" title="Устгах" onclick="deleteTask('${t.id}')">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMatrix() {
+      const buckets = { q1: [], q2: [], q3: [], q4: [] };
+      tasks.forEach(t => {
+        const q = computeAutoQuadrant(t);
+        buckets[q].push(t);
+      });
+
+      ['q1', 'q2', 'q3', 'q4'].forEach(q => {
+        const container = document.getElementById(`list-${q}`);
+        const countEl = document.getElementById(`count-${q}`);
+        const items = buckets[q];
+        countEl.textContent = items.length;
+
+        if (!items.length) {
+          container.innerHTML = `<div class="empty-state">Энэ түвшинд даалгавар алга</div>`;
+          return;
+        }
+
+        container.innerHTML = items.map(t => `
+          <div class="task-card ${t.done ? 'done' : ''}" data-task-id="${t.id}" draggable="true" ondragstart="draggedTaskId='${t.id}'">
+            <div class="task-top">
+              <input type="checkbox" class="task-check" ${t.done ? 'checked' : ''} onchange="toggleDone('${t.id}', event)" />
+              <div style="flex:1;" onclick="openTaskModal('${t.id}')">
+                <div class="task-name">${escapeHtml(t.title)}</div>
+                <div class="task-meta">
+                  <span>📚 ${escapeHtml(t.subject)}</span>
+                  <span>⏱ ${t.duration} мин</span>
+                  <span>🗓 ${formatDeadline(t.deadline)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      });
+    }
+
+    function renderSchedule() {
+      const timeline = document.getElementById('dailyTimeline');
+      const startVal = document.getElementById('startTimeInput').value || '09:00';
+      const [sh, sm] = startVal.split(':').map(Number);
+      let currentMin = (Number.isNaN(sh) ? 9 : sh) * 60 + (Number.isNaN(sm) ? 0 : sm);
+
+      const orderMap = { q1: 1, q2: 2, q3: 3, q4: 4 };
+      const pendingTasks = tasks
+        .filter(t => !t.done)
+        .map(t => ({ ...t, effQ: computeAutoQuadrant(t) }))
+        .sort((a, b) => {
+          if (orderMap[a.effQ] !== orderMap[b.effQ]) {
+            return orderMap[a.effQ] - orderMap[b.effQ];
+          }
+          return new Date(a.deadline) - new Date(b.deadline);
+        });
+
+      if (!pendingTasks.length) {
+        timeline.innerHTML = `<div class="empty-state">Бүх даалгавар биелсэн эсвэл хоосон байна. Шинэ даалгавар бүртгэнэ үү!</div>`;
+        return;
+      }
+
+      const fmtTime = mins => {
+        const h = Math.floor(mins / 60) % 24;
+        const m = mins % 60;
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      };
+
+      const rows = [];
+      let continuousWork = 0;
+
+      pendingTasks.forEach(t => {
+        const startStr = fmtTime(currentMin);
+        currentMin += t.duration;
+        const endStr = fmtTime(currentMin);
+        continuousWork += t.duration;
+
+        rows.push(`
+          <div class="slot">
+            <div class="slot-time">${startStr} – ${endStr}</div>
+            <div>
+              <div class="slot-title">${escapeHtml(t.title)} <span class="badge" style="background:var(--bg-soft); margin-left:6px;">${quadrantLabel(t.effQ)}</span></div>
+              <div class="slot-desc">${escapeHtml(t.subject)} • ${t.duration} минут${t.content ? ' • ' + escapeHtml(t.content) : ''}</div>
+            </div>
+            <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">${t.duration} мин</div>
+          </div>
+        `);
+
+        if (continuousWork >= 60) {
+          const breakStart = fmtTime(currentMin);
+          currentMin += 15;
+          const breakEnd = fmtTime(currentMin);
+          continuousWork = 0;
+          rows.push(`
+            <div class="slot break-slot">
+              <div class="slot-time">${breakStart} – ${breakEnd}</div>
+              <div>
+                <div class="slot-title">🌿 Тархи амраах завсарлага</div>
+                <div class="slot-desc">Ус ууж, нүдээ амраагаад сунгалтын хөдөлгөөн хийгээрэй.</div>
+              </div>
+              <div style="font-size:0.8rem; color:var(--accent-mint); font-weight:700;">15 мин</div>
+            </div>
+          `);
+        }
+      });
+
+      timeline.innerHTML = rows.join('');
+    }
+
+    function openTaskModal(id) {
+      const t = tasks.find(item => item.id === id);
+      if (!t) return;
+      const q = computeAutoQuadrant(t);
+      document.getElementById('modalTaskTitle').textContent = t.title;
+      document.getElementById('modalTaskBody').innerHTML = `
+        <div><strong>Хичээл / Ангилал:</strong> ${escapeHtml(t.subject)}</div>
+        <div><strong>Түвшин:</strong> ${quadrantLabel(q)}</div>
+        <div><strong>Эцсийн хугацаа:</strong> ${formatDeadline(t.deadline)}</div>
+        <div><strong>Зарцуулах хугацаа:</strong> ${t.duration} минут</div>
+        <div><strong>Төлөв:</strong> ${t.done ? 'Биелсэн ✓' : 'Хүлээгдэж буй'}</div>
+        <div style="background:var(--bg-soft); padding:12px; border-radius:12px;">
+          <strong>Агуулга ба тэмдэглэл:</strong>
+          <p style="margin-top:6px; white-space:pre-line;">${t.content ? escapeHtml(t.content) : 'Нэмэлт агуулга оруулаагүй байна.'}</p>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+          <button class="btn btn-secondary" onclick="deleteTask('${t.id}'); closeModal('detailModal');">Устгах</button>
+          <button class="btn btn-primary" onclick="closeModal('detailModal')">Хаах</button>
+        </div>
+      `;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function openGuideModal() {
+      document.getElementById('guideModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    init();
+  </script>
+</body>
+</html>
